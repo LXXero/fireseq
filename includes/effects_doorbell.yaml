@@ -157,6 +157,30 @@ light:
           step_ms: 200
           pattern: "E C  E C  E   D E C   D D D D  E D C G   C D E C  D  G"
 
+      # Jingle Bells - "jingle bells, jingle bells, jingle all the way"
+      # One step is a sixteenth note. A repeated note needs a rest between
+      # strikes, otherwise the output just stays on.
+      - chime_seq:
+          name: Jingle Bells
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 130
+          pattern: "E   E   E       |E   E   E       |E   G   C     D |E"
+
+      # Jingle Bells chorus through "one horse open sleigh"
+      # There is no F bar: D stands in for F in bars 5-6 and E in bar 7.
+      # The high G is played on G4, an octave low.
+      - chime_seq:
+          name: Jingle Bells Full
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 130
+          pattern: "E   E   E       |E   E   E       |E   G   C     D |E               |D   D   D     D |D   E   E   E E |G   G   E   D   |C"
+
       # Simple two-tone doorbell
       - chime_seq:
           name: Ding Dong
@@ -217,6 +241,8 @@ esphome:
             id(doorbell_effects).push_back("Westminster");
             // id(doorbell_effects).push_back("Westminster 12");  // too long for testing
             id(doorbell_effects).push_back("Westminster 16 Note");
+            id(doorbell_effects).push_back("Jingle Bells");
+            id(doorbell_effects).push_back("Jingle Bells Full");
             // id(doorbell_effects).push_back("Westminster 16 Note 12");  // too long for testing
             id(doorbell_effects).push_back("Turkey");
             id(doorbell_effects).push_back("Camptown Races");
