@@ -181,7 +181,9 @@ light:
           step_ms: 130
           pattern: "E   E   E       |E   E   E       |E   G   C     D |E               |D   D   D     D |D   E   E   E E |G   G   E   D   |C"
 
-      # Beethoven Symphony No. 5 opening motif (G G G Eb, played as E E E C)
+      # Beethoven Symphony No. 5 opening (G G G Eb, F F F D), played as
+      # E E E C, D D D G. There is no B bar for the second motif, so it
+      # drops to the low G instead.
       - chime_seq:
           name: Beethoven 5th
           output_e: code_output
@@ -189,7 +191,7 @@ light:
           output_c: reverse
           output_g: trigger
           step_ms: 100
-          pattern: "E E E C"
+          pattern: "E E E C           |D D D G"
 
       # NBC chimes (G-E-C)
       - chime_seq:
