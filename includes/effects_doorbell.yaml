@@ -270,6 +270,28 @@ light:
           step_ms: 100
           pattern: "GC"
 
+      # Super Mario Bros 2 overworld. One step is a triplet eighth. The high G
+      # is played on G4, and D C stands in for B A.
+      - chime_seq:
+          name: Mario 2
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 120
+          pattern: "G CE G  CE GCEGD C      |G CE G  CE GCEGD C"
+
+      # Super Mario Bros 3 Grass Land map. G stands in for the low notes under
+      # the tune, and the last C is added to end it.
+      - chime_seq:
+          name: Mario 3 Map
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 100
+          pattern: "C  GC   D  GD   |E  GE  D   GD   |C  GC   D  GD  E|C"
+
       # Simple two-tone doorbell
       - chime_seq:
           name: Ding Dong
@@ -340,6 +362,8 @@ esphome:
             id(doorbell_effects).push_back("London Bridge");
             id(doorbell_effects).push_back("Mario");
             id(doorbell_effects).push_back("Mario Coin");
+            id(doorbell_effects).push_back("Mario 2");
+            id(doorbell_effects).push_back("Mario 3 Map");
             // id(doorbell_effects).push_back("Westminster 16 Note 12");  // too long for testing
             id(doorbell_effects).push_back("Turkey");
             id(doorbell_effects).push_back("Camptown Races");
