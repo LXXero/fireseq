@@ -235,6 +235,16 @@ light:
           step_ms: 120
           pattern: "E   E   E   G   |G   E   E   D   |C   C   D   E   |E     D D       |E   E   E   G   |G   E   E   D   |C   C   D   E   |D     C C       |D   D   E   C   |D   E G E   C   |D   E G E   D   |C   D   G       |E   E   E   G   |G   E   E   D   |C   C   D   E   |D     C C       "
 
+      # Samsung washer end-of-cycle tune: opening line of Schubert's "Die Forelle"
+      - chime_seq:
+          name: Washer Done
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 120
+          pattern: "G |C C E E |C   G"
+
       # Simple two-tone doorbell
       - chime_seq:
           name: Ding Dong
@@ -302,6 +312,7 @@ esphome:
             id(doorbell_effects).push_back("Close Encounters");
             id(doorbell_effects).push_back("Ode to Joy");
             id(doorbell_effects).push_back("Ode to Joy Full");
+            id(doorbell_effects).push_back("Washer Done");
             // id(doorbell_effects).push_back("Westminster 16 Note 12");  // too long for testing
             id(doorbell_effects).push_back("Turkey");
             id(doorbell_effects).push_back("Camptown Races");
