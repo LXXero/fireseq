@@ -245,6 +245,17 @@ light:
           step_ms: 120
           pattern: "G |C C E E |C   G"
 
+      # Samsung washer tune, whole verse. There are no F, A or B bars, so the
+      # nearest bar that fits the harmony stands in for them.
+      - chime_seq:
+          name: Washer Done Full
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 120
+          pattern: "G |C C E E |C   G G |G  GD C |G     G |C C E E |C   G C |D CDC D |G     G |D  DCDCD|C   G C |D  DGEDG|C       |C C C E |C   G G |G  GD G |C     C |D C CEDE|C   G G |G  GD G |C"
+
       # Simple two-tone doorbell
       - chime_seq:
           name: Ding Dong
@@ -313,6 +324,7 @@ esphome:
             id(doorbell_effects).push_back("Ode to Joy");
             id(doorbell_effects).push_back("Ode to Joy Full");
             id(doorbell_effects).push_back("Washer Done");
+            id(doorbell_effects).push_back("Washer Done Full");
             // id(doorbell_effects).push_back("Westminster 16 Note 12");  // too long for testing
             id(doorbell_effects).push_back("Turkey");
             id(doorbell_effects).push_back("Camptown Races");
