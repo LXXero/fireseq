@@ -367,7 +367,7 @@ light:
           pattern: "E C       E C"
 
       # Shave and a Haircut - classic 7-note pattern
-      # C G G A G, B C. There are no A or B bars: C and D stand in for them.
+      # C G G A G, B C. There are no A or B bars: C and E stand in for them.
       - chime_seq:
           name: Shave Haircut
           output_e: code_output
@@ -375,7 +375,7 @@ light:
           output_c: reverse
           output_g: trigger
           step_ms: 100
-          pattern: "C   G G C   G   |    D   C"
+          pattern: "C   G G C   G   |    E   C"
 
       # Mary Had a Little Lamb
       - chime_seq:
