@@ -109,54 +109,59 @@ light:
           pattern: "D D C D |E D C   |C G     |C G     |D D C D |E D C   |C   D C |G"
 
       # The Ants Go Marching - military march feel
+      # The tune is minor (G C C C D Eb D Eb): E stands in for Eb and D for Bb.
       - chime_seq:
           name: Ants Marching
           output_e: code_output
           output_d: shunt
           output_c: reverse
           output_g: trigger
-          step_ms: 175
-          pattern: "E  E E E  D D  C C   G C   G C   E  E E E  D D  C  G"
+          step_ms: 90
+          pattern: "G |C   C C   D |E   D E   C |D         G |D         G |C   C C   D |E   D E   C |E         G |C"
 
       # Three Blind Mice - perfect 3-note descending fit
+      # "See how they run" (G F F E) is played a third lower, as E D D C.
       - chime_seq:
           name: Three Blind Mice
           output_e: code_output
           output_d: shunt
           output_c: reverse
           output_g: trigger
-          step_ms: 300
-          pattern: "E D C   E D C   G G G G C C C C   E D C"
+          step_ms: 150
+          pattern: "E  D  C     |E  D  C     |E  D DC     |E  D DC     |E  D  C"
 
       # Ring Around the Rosie
+      # In G major (D D B E D B). C stands in for B.
       - chime_seq:
           name: Ring Around Rosie
           output_e: code_output
           output_d: shunt
           output_c: reverse
           output_g: trigger
-          step_ms: 250
-          pattern: "E C E C  E C  D E C   E C E C  E  C  G"
+          step_ms: 180
+          pattern: "D DC E|D  C C|D DC E|D  C  |D  C  |D  C  |D  D  |G"
 
       # Rain Rain Go Away - simple and sweet
+      # In G major (D B D D B, D D B E D D B). C stands in for B.
       - chime_seq:
           name: Rain Go Away
           output_e: code_output
           output_d: shunt
           output_c: reverse
           output_g: trigger
-          step_ms: 300
-          pattern: "E E C   E E C   E D E C  G   E E C"
+          step_ms: 130
+          pattern: "D   C   D D C   |D D C E D D C   |D D C E D D C   |D   C   D D C"
 
       # This Old Man - knick knack paddy whack
+      # In G major (D B D, E D C B). C or G stands in for A and B.
       - chime_seq:
           name: This Old Man
           output_e: code_output
           output_d: shunt
           output_c: reverse
           output_g: trigger
-          step_ms: 200
-          pattern: "E C  E C  E   D E C   D D D D  E D C G   C D E C  D  G"
+          step_ms: 120
+          pattern: "D C D   |D C D   |E D C C |G C C GC|D G G G |G C D   |D G G C |C C G"
 
       # Jingle Bells chorus through "one horse open sleigh"
       # One step is a sixteenth note. A repeated note needs a rest between
@@ -378,6 +383,7 @@ light:
           pattern: "C   G G C   G   |    E   C"
 
       # Mary Had a Little Lamb
+      # E G G is played a third lower, as C E E, because the only G is below C.
       - chime_seq:
           name: Mary Lamb
           output_e: code_output
@@ -385,7 +391,7 @@ light:
           output_c: reverse
           output_g: trigger
           step_ms: 300
-          pattern: "E D C D E E E   D D D   E G G   E D C D E E E E D D E D C"
+          pattern: "E D C D E E E   D D D   C E E   E D C D E E E E D D E D C"
 
       # Hot Cross Buns
       - chime_seq:
@@ -394,8 +400,8 @@ light:
           output_d: shunt
           output_c: reverse
           output_g: trigger
-          step_ms: 300
-          pattern: "E D C   E D C   C C C C D D D D E D C"
+          step_ms: 150
+          pattern: "E   D   C       |E   D   C       |C C C C D D D D |E   D   C"
 
       # Descending scale - simple elegant chime
       - chime_seq:
