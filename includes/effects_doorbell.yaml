@@ -250,6 +250,26 @@ light:
           step_ms: 100
           pattern: "D     E D   C   |G   C   D       |G   G   C       |G   C   D       |D     E D   C   |G   C   D       |C       D       |C   G"
 
+      # Super Mario Bros main theme intro. The high G is played on G4.
+      - chime_seq:
+          name: Mario
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 90
+          pattern: "E E   E   C E   |G       G"
+
+      # Super Mario Bros coin (B E, played a fourth apart as G C)
+      - chime_seq:
+          name: Mario Coin
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 100
+          pattern: "GC"
+
       # Simple two-tone doorbell
       - chime_seq:
           name: Ding Dong
@@ -318,6 +338,8 @@ esphome:
             id(doorbell_effects).push_back("Washer Done");
             id(doorbell_effects).push_back("Peppa Pig");
             id(doorbell_effects).push_back("London Bridge");
+            id(doorbell_effects).push_back("Mario");
+            id(doorbell_effects).push_back("Mario Coin");
             // id(doorbell_effects).push_back("Westminster 16 Note 12");  // too long for testing
             id(doorbell_effects).push_back("Turkey");
             id(doorbell_effects).push_back("Camptown Races");
