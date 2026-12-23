@@ -314,6 +314,37 @@ light:
           step_ms: 80
           pattern: "D   D D D   D   C   E   |D   D D D   D   C   E   |D           D   C   D   |E"
 
+      # Zelda main theme opening (C G C C D E F G). There is no F or high G, so
+      # it stops on E.
+      - chime_seq:
+          name: Zelda
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 120
+          pattern: "C   G     C CDE |E"
+
+      # Ocarina of Time "Epona's Song" (F D C, F D C, F D C D C). E stands in for F.
+      - chime_seq:
+          name: Epona
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 125
+          pattern: "E D C       |E D C       |E D C   D   |C"
+
+      # Ocarina of Time "Prelude of Light" (C G C G A C). G stands in for A.
+      - chime_seq:
+          name: Prelude of Light
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 120
+          pattern: "C G     C G G C"
+
       # Simple two-tone doorbell
       - chime_seq:
           name: Ding Dong
@@ -389,6 +420,9 @@ esphome:
             id(doorbell_effects).push_back("Mario 3 Map");
             id(doorbell_effects).push_back("Touch Fuzzy");
             id(doorbell_effects).push_back("Boss Defeated");
+            id(doorbell_effects).push_back("Zelda");
+            id(doorbell_effects).push_back("Epona");
+            id(doorbell_effects).push_back("Prelude of Light");
             // id(doorbell_effects).push_back("Westminster 16 Note 12");  // too long for testing
             id(doorbell_effects).push_back("Turkey");
             id(doorbell_effects).push_back("Camptown Races");
