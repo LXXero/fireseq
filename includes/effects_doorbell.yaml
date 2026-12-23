@@ -314,8 +314,8 @@ light:
           step_ms: 80
           pattern: "D   D D D   D   C   E   |D   D D D   D   C   E   |D           D   C   D   |E"
 
-      # Zelda main theme opening (C G C C D E F G). There is no F or high G, so
-      # it stops on E.
+      # Zelda main theme opening (C G C C D E F G), the next bar on the low G, then
+      # the opening again. There is no F or high G, so each climb stops on E.
       - chime_seq:
           name: Zelda
           output_e: code_output
@@ -323,7 +323,7 @@ light:
           output_c: reverse
           output_g: trigger
           step_ms: 120
-          pattern: "C   G     C CDE |E"
+          pattern: "C   G     C CDE |E         G G G |C   G     C CDE |E"
 
       # Ocarina of Time "Epona's Song" (F D C, F D C, F D C D C). E stands in for F.
       - chime_seq:
