@@ -97,15 +97,16 @@ light:
           pattern: "E D C C  C  G G G  G  C D E E  E  C D E  D D"
 
       # Camptown Races - "doo-dah, doo-dah"
-      # Original needs A which we don't have, D substitutes
+      # In G major (D D B D E D B, B A, B A). There are no A or B bars: C stands in
+      # for B and G for A, and the last line (A B A G) is played as C D C G.
       - chime_seq:
           name: Camptown Races
           output_e: code_output
           output_d: shunt
           output_c: reverse
           output_g: trigger
-          step_ms: 150
-          pattern: "E E C E  D E C   D G   D G   E E C E  D E C   D  G"
+          step_ms: 130
+          pattern: "D D C D |E D C   |C G     |C G     |D D C D |E D C   |C   D C |G"
 
       # The Ants Go Marching - military march feel
       - chime_seq:
