@@ -157,19 +157,9 @@ light:
           step_ms: 200
           pattern: "E C  E C  E   D E C   D D D D  E D C G   C D E C  D  G"
 
-      # Jingle Bells - "jingle bells, jingle bells, jingle all the way"
+      # Jingle Bells chorus through "one horse open sleigh"
       # One step is a sixteenth note. A repeated note needs a rest between
       # strikes, otherwise the output just stays on.
-      - chime_seq:
-          name: Jingle Bells
-          output_e: code_output
-          output_d: shunt
-          output_c: reverse
-          output_g: trigger
-          step_ms: 130
-          pattern: "E   E   E       |E   E   E       |E   G   C     D |E"
-
-      # Jingle Bells chorus through "one horse open sleigh"
       # There is no F bar: D stands in for F in bars 5-6 and E in bar 7.
       # The high G is played on G4, an octave low.
       - chime_seq:
@@ -214,18 +204,9 @@ light:
           step_ms: 130
           pattern: "D   E   C   C   G"
 
-      # Ode to Joy, main theme twice. There is no F bar and the only G is
-      # below C: F is played as E or G, and G is the low bar.
-      - chime_seq:
-          name: Ode to Joy
-          output_e: code_output
-          output_d: shunt
-          output_c: reverse
-          output_g: trigger
-          step_ms: 120
-          pattern: "E   E   E   G   |G   E   E   D   |C   C   D   E   |E     D D       |E   E   E   G   |G   E   E   D   |C   C   D   E   |D     C C       "
-
       # Ode to Joy, full form A A' B A'
+      # There is no F bar and the only G is below C: F is played as E or G,
+      # and G is the low bar.
       - chime_seq:
           name: Ode to Joy Full
           output_e: code_output
@@ -235,18 +216,9 @@ light:
           step_ms: 120
           pattern: "E   E   E   G   |G   E   E   D   |C   C   D   E   |E     D D       |E   E   E   G   |G   E   E   D   |C   C   D   E   |D     C C       |D   D   E   C   |D   E G E   C   |D   E G E   D   |C   D   G       |E   E   E   G   |G   E   E   D   |C   C   D   E   |D     C C       "
 
-      # Samsung washer end-of-cycle tune: opening line of Schubert's "Die Forelle"
-      - chime_seq:
-          name: Washer Done
-          output_e: code_output
-          output_d: shunt
-          output_c: reverse
-          output_g: trigger
-          step_ms: 120
-          pattern: "G |C C E E |C   G"
-
-      # Samsung washer tune, whole verse. There are no F, A or B bars, so the
-      # nearest bar that fits the harmony stands in for them.
+      # Samsung washer end-of-cycle tune: Schubert's "Die Forelle", whole verse.
+      # There are no F, A or B bars, so the nearest bar that fits the harmony
+      # stands in for them.
       - chime_seq:
           name: Washer Done Full
           output_e: code_output
@@ -316,14 +288,11 @@ esphome:
             id(doorbell_effects).push_back("Westminster");
             // id(doorbell_effects).push_back("Westminster 12");  // too long for testing
             id(doorbell_effects).push_back("Westminster 16 Note");
-            id(doorbell_effects).push_back("Jingle Bells");
             id(doorbell_effects).push_back("Jingle Bells Full");
             id(doorbell_effects).push_back("Beethoven 5th");
             id(doorbell_effects).push_back("NBC");
             id(doorbell_effects).push_back("Close Encounters");
-            id(doorbell_effects).push_back("Ode to Joy");
             id(doorbell_effects).push_back("Ode to Joy Full");
-            id(doorbell_effects).push_back("Washer Done");
             id(doorbell_effects).push_back("Washer Done Full");
             // id(doorbell_effects).push_back("Westminster 16 Note 12");  // too long for testing
             id(doorbell_effects).push_back("Turkey");
