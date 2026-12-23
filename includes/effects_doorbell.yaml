@@ -300,7 +300,7 @@ light:
           output_c: reverse
           output_g: trigger
           step_ms: 100
-          pattern: "E E E E C   E G |      G C D     |E E E E C   E G |      E C D D   |E"
+          pattern: "E E E E C   E G |      G C D     |E E E E C   E G |      E C D D"
 
       # Yoshi's Island boss defeated fanfare, from its harmony part. The climb
       # at the end (D E G A) is played as D C D E.
