@@ -302,6 +302,17 @@ light:
           step_ms: 100
           pattern: "E E E E C   E G |      G C D     |E E E E C   E G |      E C D D   |E"
 
+      # Yoshi's Island boss defeated fanfare, from its harmony part. The climb
+      # at the end (D E G A) is played as D C D E.
+      - chime_seq:
+          name: Boss Defeated
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 80
+          pattern: "D   D D D   D   C   E   |D   D D D   D   C   E   |D           D   C   D   |E"
+
       # Simple two-tone doorbell
       - chime_seq:
           name: Ding Dong
@@ -375,6 +386,7 @@ esphome:
             id(doorbell_effects).push_back("Mario 2");
             id(doorbell_effects).push_back("Mario 3 Map");
             id(doorbell_effects).push_back("Touch Fuzzy");
+            id(doorbell_effects).push_back("Boss Defeated");
             // id(doorbell_effects).push_back("Westminster 16 Note 12");  // too long for testing
             id(doorbell_effects).push_back("Turkey");
             id(doorbell_effects).push_back("Camptown Races");
