@@ -260,7 +260,7 @@ light:
           step_ms: 90
           pattern: "E E   E   C E   |G       G"
 
-      # Super Mario Bros coin (B E, played a fourth apart as G C)
+      # Super Mario Bros coin, twice (B E, played a fourth apart as G C)
       - chime_seq:
           name: Mario Coin
           output_e: code_output
@@ -268,7 +268,7 @@ light:
           output_c: reverse
           output_g: trigger
           step_ms: 100
-          pattern: "GC"
+          pattern: "GC    GC"
 
       # Super Mario Bros 2 overworld. One step is a triplet eighth. The high G
       # is played on G4, and D C stands in for B A.
