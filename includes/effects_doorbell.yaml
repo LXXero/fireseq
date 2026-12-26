@@ -361,6 +361,17 @@ light:
           step_ms: 130
           pattern: "D       E   |C       G C |D       E   |C"
 
+      # The Little Mermaid "Under the Sea" chorus. Low G stands in for the A and F
+      # below C, which the chime lacks.
+      - chime_seq:
+          name: Under the Sea
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 80
+          pattern: "E   D C   |G               |      D   D C   |D               |      E   D C   |G G   E   D C   |G G   E   D C   |E"
+
       # Simple two-tone doorbell
       - chime_seq:
           name: Ding Dong
@@ -440,6 +451,7 @@ esphome:
             id(doorbell_effects).push_back("Zelda");
             id(doorbell_effects).push_back("Epona");
             id(doorbell_effects).push_back("Zelda's Lullaby");
+            id(doorbell_effects).push_back("Under the Sea");
             id(doorbell_effects).push_back("Prelude of Light");
             // id(doorbell_effects).push_back("Westminster 16 Note 12");  // too long for testing
             id(doorbell_effects).push_back("Turkey");
