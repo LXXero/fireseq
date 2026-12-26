@@ -361,8 +361,8 @@ light:
           step_ms: 130
           pattern: "D       E   |C       G C |D       E   |C"
 
-      # The Little Mermaid "Under the Sea" chorus. Low G stands in for the A and F
-      # below C, which the chime lacks.
+      # The Little Mermaid "Under the Sea" steel drum riff. Low G stands in for the
+      # other notes below C, and E for F, which the chime lacks.
       - chime_seq:
           name: Under the Sea
           output_e: code_output
@@ -370,7 +370,7 @@ light:
           output_c: reverse
           output_g: trigger
           step_ms: 80
-          pattern: "E   D C   |G               |      D   D C   |D               |      E   D C   |G G   E   D C   |G G   E   D C   |E"
+          pattern: "G G C E   E   C |D   E   E   C   |G G G C   C   G |G   D   C"
 
       # Simple two-tone doorbell
       - chime_seq:
