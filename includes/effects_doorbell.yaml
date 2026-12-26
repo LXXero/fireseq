@@ -514,6 +514,38 @@ light:
           step_ms: 150
           pattern: "G   |C       D       |E D E   G"
 
+      # Beatles "Let It Be": "trouble, Mother Mary comes to me, speaking words of wisdom,
+      # let it be". E stands in for the one F.
+      - chime_seq:
+          name: Let It Be
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 100
+          pattern: "G   C D     |E E E       D D   C C         G |E E     E   E E   D       E D D |  C"
+
+      # Temptations "My Girl": bass line, "I've got sunshine", bass line, "on a cloudy
+      # day". Low G stands in for the A.
+      - chime_seq:
+          name: My Girl
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 140
+          pattern: "G |C C   G |C C   ED|E   C G |C C   CD|C     G |G G"
+
+      # Beatles "All You Need Is Love": "love, love, love" three times. E stands in for F.
+      - chime_seq:
+          name: All You Need Is Love
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 150
+          pattern: "E   D   C     |E   D   C     |E   E   D"
+
       # Simple two-tone doorbell
       - chime_seq:
           name: Ding Dong
@@ -612,6 +644,9 @@ esphome:
             id(doorbell_effects).push_back("Turkey");
             id(doorbell_effects).push_back("Camptown Races");
             id(doorbell_effects).push_back("Ants Marching");
+            id(doorbell_effects).push_back("Let It Be");
+            id(doorbell_effects).push_back("My Girl");
+            id(doorbell_effects).push_back("All You Need Is Love");
             id(doorbell_effects).push_back("Three Blind Mice");
             id(doorbell_effects).push_back("Ring Around Rosie");
             id(doorbell_effects).push_back("Rain Go Away");
