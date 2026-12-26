@@ -28,6 +28,7 @@ The fire sequencer has 3 sections of codes, which are accessed by 3 pairs of up/
 - PreSignal input, which sends a short pulse every 3 seconds
 - Doorbell Input (Pulldown, Relay Activated)
   - cycles through a dedicated list of "doorbell" codes upon each button press
+  - songs are grouped into categories, each with its own on/off switch; holiday songs turn on December 1 and off January 2
   - can be attached to external relay for activation w/smart doorbells, etc
   - supports multi-note chime sequences via the `chime_seq` effect type
 

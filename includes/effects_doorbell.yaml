@@ -576,63 +576,208 @@ light:
           step_ms: 400
           pattern: "E   D   C   G"
 
-# Populate doorbell_effects list on boot (priority 600 = runs before main's 500)
+# Song categories: the doorbell button only plays songs from categories that are on.
+# Every song can still be picked by hand from the light's effect list.
+switch:
+  - platform: template
+    id: songs_chimes
+    name: Chimes Songs
+    icon: mdi:music
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    on_turn_on:
+      - script.execute: update_doorbell_songs
+    on_turn_off:
+      - script.execute: update_doorbell_songs
+
+  - platform: template
+    id: songs_holiday
+    name: Holiday Songs
+    icon: mdi:music
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    on_turn_on:
+      - script.execute: update_doorbell_songs
+    on_turn_off:
+      - script.execute: update_doorbell_songs
+
+  - platform: template
+    id: songs_classical
+    name: Classical Songs
+    icon: mdi:music
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    on_turn_on:
+      - script.execute: update_doorbell_songs
+    on_turn_off:
+      - script.execute: update_doorbell_songs
+
+  - platform: template
+    id: songs_games
+    name: Games Songs
+    icon: mdi:music
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    on_turn_on:
+      - script.execute: update_doorbell_songs
+    on_turn_off:
+      - script.execute: update_doorbell_songs
+
+  - platform: template
+    id: songs_kids
+    name: Kids Songs
+    icon: mdi:music
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    on_turn_on:
+      - script.execute: update_doorbell_songs
+    on_turn_off:
+      - script.execute: update_doorbell_songs
+
+  - platform: template
+    id: songs_folk
+    name: Folk Songs
+    icon: mdi:music
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    on_turn_on:
+      - script.execute: update_doorbell_songs
+    on_turn_off:
+      - script.execute: update_doorbell_songs
+
+  - platform: template
+    id: songs_pop
+    name: Pop and TV Songs
+    icon: mdi:music
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    on_turn_on:
+      - script.execute: update_doorbell_songs
+    on_turn_off:
+      - script.execute: update_doorbell_songs
+
+# Holiday songs are on from December 1 through January 1
+time:
+  - platform: homeassistant
+    id: doorbell_time
+    on_time:
+      - seconds: 0
+        minutes: 0
+        hours: 0
+        days_of_month: 1
+        months: 12
+        then:
+          - switch.turn_on: songs_holiday
+      - seconds: 0
+        minutes: 0
+        hours: 0
+        days_of_month: 2
+        months: 1
+        then:
+          - switch.turn_off: songs_holiday
+
+script:
+  # Rebuild the button's song list from the categories that are on
+  - id: update_doorbell_songs
+    then:
+      - lambda: |-
+          const bool chimes = id(songs_chimes).state;
+          const bool holiday = id(songs_holiday).state;
+          const bool classical = id(songs_classical).state;
+          const bool games = id(songs_games).state;
+          const bool kids = id(songs_kids).state;
+          const bool folk = id(songs_folk).state;
+          const bool pop = id(songs_pop).state;
+
+          struct Song {
+            const char *name;
+            bool enabled;
+          };
+          const Song songs[] = {
+            {"Westminster", chimes},
+            // {"Westminster 12", chimes},  // too long for testing
+            {"Westminster 16 Note", chimes},
+            {"Jingle Bells", holiday},
+            {"Jingle Bell Rock", holiday},
+            {"Little Drummer Boy", holiday},
+            {"Auld Lang Syne", holiday},
+            {"Beethoven 5th", classical},
+            {"NBC", chimes},
+            {"Close Encounters", pop},
+            {"Ode to Joy", classical},
+            {"Washer Done", classical},
+            {"Peppa Pig", kids},
+            {"London Bridge", kids},
+            {"Mario", games},
+            {"Mario Coin", games},
+            {"Mario 2", games},
+            {"Mario 3 Map", games},
+            {"Touch Fuzzy", games},
+            {"Boss Defeated", games},
+            {"Zelda", games},
+            {"Epona", games},
+            {"Zelda's Lullaby", games},
+            {"Under the Sea", pop},
+            {"By the Sea", pop},
+            {"Oscar Mayer", pop},
+            {"Pop Goes the Weasel", kids},
+            {"La Cucaracha", folk},
+            {"Call to the Post", folk},
+            {"William Tell", classical},
+            {"Yankee Doodle", folk},
+            {"Here Comes the Bride", classical},
+            {"Prelude of Light", games},
+            // {"Westminster 16 Note 12", chimes},  // too long for testing
+            {"Turkey", folk},
+            {"Camptown Races", folk},
+            {"Ants Marching", pop},
+            {"Let It Be", pop},
+            {"Tequila", pop},
+            {"Jeopardy", pop},
+            {"Three Blind Mice", kids},
+            {"Ring Around Rosie", kids},
+            {"Rain Go Away", kids},
+            {"This Old Man", kids},
+            {"Ding Dong", chimes},
+            {"Shave Haircut", chimes},
+            {"Mary Lamb", kids},
+            {"Hot Cross Buns", kids},
+            {"Descending", chimes},
+          };
+
+          auto &list = id(doorbell_effects);
+          std::string current;
+          if (id(effect) >= 0 && id(effect) < (int) list.size()) {
+            current = list[id(effect)];
+          }
+
+          list.clear();
+          for (const auto &song : songs) {
+            if (song.enabled) list.push_back(song.name);
+          }
+          // Never leave the doorbell silent
+          if (list.empty()) list.push_back("Westminster");
+
+          // Keep the button's place in the list
+          for (size_t i = 0; i < list.size(); i++) {
+            if (list[i] == current) id(effect) = i;
+          }
+          ESP_LOGI("doorbell", "%d songs on the button", (int) list.size());
+
+# Build the song list on boot (priority 600 = runs before main's 500)
 esphome:
   on_boot:
     - priority: 600
       then:
+        - script.execute: update_doorbell_songs
         - lambda: |-
-            // Populate doorbell effects list
-            id(doorbell_effects).push_back("Westminster");
-            // id(doorbell_effects).push_back("Westminster 12");  // too long for testing
-            id(doorbell_effects).push_back("Westminster 16 Note");
-            id(doorbell_effects).push_back("Jingle Bells");
-            id(doorbell_effects).push_back("Jingle Bell Rock");
-            id(doorbell_effects).push_back("Little Drummer Boy");
-            id(doorbell_effects).push_back("Auld Lang Syne");
-            id(doorbell_effects).push_back("Beethoven 5th");
-            id(doorbell_effects).push_back("NBC");
-            id(doorbell_effects).push_back("Close Encounters");
-            id(doorbell_effects).push_back("Ode to Joy");
-            id(doorbell_effects).push_back("Washer Done");
-            id(doorbell_effects).push_back("Peppa Pig");
-            id(doorbell_effects).push_back("London Bridge");
-            id(doorbell_effects).push_back("Mario");
-            id(doorbell_effects).push_back("Mario Coin");
-            id(doorbell_effects).push_back("Mario 2");
-            id(doorbell_effects).push_back("Mario 3 Map");
-            id(doorbell_effects).push_back("Touch Fuzzy");
-            id(doorbell_effects).push_back("Boss Defeated");
-            id(doorbell_effects).push_back("Zelda");
-            id(doorbell_effects).push_back("Epona");
-            id(doorbell_effects).push_back("Zelda's Lullaby");
-            id(doorbell_effects).push_back("Under the Sea");
-            id(doorbell_effects).push_back("By the Sea");
-            id(doorbell_effects).push_back("Oscar Mayer");
-            id(doorbell_effects).push_back("Pop Goes the Weasel");
-            id(doorbell_effects).push_back("La Cucaracha");
-            id(doorbell_effects).push_back("Call to the Post");
-            id(doorbell_effects).push_back("William Tell");
-            id(doorbell_effects).push_back("Yankee Doodle");
-            id(doorbell_effects).push_back("Here Comes the Bride");
-            id(doorbell_effects).push_back("Prelude of Light");
-            // id(doorbell_effects).push_back("Westminster 16 Note 12");  // too long for testing
-            id(doorbell_effects).push_back("Turkey");
-            id(doorbell_effects).push_back("Camptown Races");
-            id(doorbell_effects).push_back("Ants Marching");
-            id(doorbell_effects).push_back("Let It Be");
-            id(doorbell_effects).push_back("Tequila");
-            id(doorbell_effects).push_back("Jeopardy");
-            id(doorbell_effects).push_back("Three Blind Mice");
-            id(doorbell_effects).push_back("Ring Around Rosie");
-            id(doorbell_effects).push_back("Rain Go Away");
-            id(doorbell_effects).push_back("This Old Man");
-            id(doorbell_effects).push_back("Ding Dong");
-            id(doorbell_effects).push_back("Shave Haircut");
-            id(doorbell_effects).push_back("Mary Lamb");
-            id(doorbell_effects).push_back("Hot Cross Buns");
-            id(doorbell_effects).push_back("Descending");
-
             // Force doorbell device to use doorbell effects (type 3)
             id(effect_type) = 3;
             id(effect) = 0;
