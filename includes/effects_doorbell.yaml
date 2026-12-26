@@ -492,28 +492,6 @@ light:
           step_ms: 110
           pattern: "G   |C     C C   E   |D     C D   E   |C     C E   G   |E           E   |G     E E   C   |D     C D   E   |C     G G   G   |C"
 
-      # "Star Trek" original series fanfare (G C F E C A D G). E stands in for F, and low
-      # G for the low A and the high G.
-      - chime_seq:
-          name: Star Trek
-          output_e: code_output
-          output_d: shunt
-          output_c: reverse
-          output_g: trigger
-          step_ms: 110
-          pattern: "G    CE        E  C G D G"
-
-      # "Star Wars" Force Theme opening. The song is minor: E is a half step high for the
-      # E flats, and D stands in for F.
-      - chime_seq:
-          name: Force Theme
-          output_e: code_output
-          output_d: shunt
-          output_c: reverse
-          output_g: trigger
-          step_ms: 150
-          pattern: "G   |C       D       |E D E   G"
-
       # Beatles "Let It Be": "trouble, Mother Mary comes to me, speaking words of wisdom,
       # let it be". E stands in for the one F.
       - chime_seq:
@@ -615,8 +593,6 @@ esphome:
             id(doorbell_effects).push_back("Beethoven 5th");
             id(doorbell_effects).push_back("NBC");
             id(doorbell_effects).push_back("Close Encounters");
-            id(doorbell_effects).push_back("Star Trek");
-            id(doorbell_effects).push_back("Force Theme");
             id(doorbell_effects).push_back("Ode to Joy");
             id(doorbell_effects).push_back("Washer Done");
             id(doorbell_effects).push_back("Peppa Pig");
