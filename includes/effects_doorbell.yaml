@@ -459,6 +459,17 @@ light:
           step_ms: 90
           pattern: "C C D E |C E D G |C C D E |C   D G |C C D E |E E D C |D G C D |C   C"
 
+      # "The Little Drummer Boy": first line, then the last line with both "pa rum pum
+      # pum pum"s. D stands in for F.
+      - chime_seq:
+          name: Little Drummer Boy
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 110
+          pattern: "C           D   |E       E   E   |D E D   E       |C           D   |E   E   E   E   |D E D   E       |D C D   C"
+
       # Simple two-tone doorbell
       - chime_seq:
           name: Ding Dong
@@ -523,6 +534,7 @@ esphome:
             id(doorbell_effects).push_back("Westminster 16 Note");
             id(doorbell_effects).push_back("Jingle Bells");
             id(doorbell_effects).push_back("Jingle Bell Rock");
+            id(doorbell_effects).push_back("Little Drummer Boy");
             id(doorbell_effects).push_back("Beethoven 5th");
             id(doorbell_effects).push_back("NBC");
             id(doorbell_effects).push_back("Close Encounters");
