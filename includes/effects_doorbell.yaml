@@ -524,6 +524,58 @@ light:
           step_ms: 150
           pattern: "E   D   C     |E   D   C     |E   E   D"
 
+      # The Champs "Tequila" sax riff twice, then "te-qui-la!" on all four bars. Low G
+      # stands in for B flat.
+      - chime_seq:
+          name: Tequila
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 110
+          pattern: "G|C  C GD G  C  G        G|C  C GD G  C  G         |* * *"
+
+      # "Rock Around the Clock" count-in. The middle step up is C, a half step high.
+      - chime_seq:
+          name: Rock Around the Clock
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 85
+          pattern: "G   G   G G G   G   G   G       |C   C   C C C   C   C   C       |D   D   D D D   D D D   D D D D |D     D D     D"
+
+      # Elvis "Hound Dog" first line. E is a half step high for the blue note, and low G
+      # stands in for A.
+      - chime_seq:
+          name: Hound Dog
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 80
+          pattern: "E |E   E E E E C   |  C             |C E   G G C C"
+
+      # Jeopardy "Think!" music. Low G and E stand in for A and F near the end.
+      - chime_seq:
+          name: Jeopardy
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 100
+          pattern: "G   C   G   C   |G   C   G       |G   C   G   C   |E     D C   G   |G   C   G   C   |G   C   G       |C     G G   E   |E   D   C"
+
+      # Wizard of Oz "Follow the Yellow Brick Road", twice. E stands in for F.
+      - chime_seq:
+          name: Yellow Brick Road
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 80
+          pattern: "C D E E E D C           |C D E E E D C"
+
       # Simple two-tone doorbell
       - chime_seq:
           name: Ding Dong
@@ -623,6 +675,11 @@ esphome:
             id(doorbell_effects).push_back("Let It Be");
             id(doorbell_effects).push_back("My Girl");
             id(doorbell_effects).push_back("All You Need Is Love");
+            id(doorbell_effects).push_back("Tequila");
+            id(doorbell_effects).push_back("Rock Around the Clock");
+            id(doorbell_effects).push_back("Hound Dog");
+            id(doorbell_effects).push_back("Jeopardy");
+            id(doorbell_effects).push_back("Yellow Brick Road");
             id(doorbell_effects).push_back("Three Blind Mice");
             id(doorbell_effects).push_back("Ring Around Rosie");
             id(doorbell_effects).push_back("Rain Go Away");
