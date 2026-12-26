@@ -394,6 +394,17 @@ light:
           step_ms: 125
           pattern: "G G |C   G G C   G G |C G C D     G G |C   G G C   C D |E D C G     G C |D E E   E"
 
+      # Oscar Mayer "Wiener Song", first line twice. Notes from the numbers printed on
+      # the 1988 wiener whistle (1 2 2 3 2 4 4 2 2 3 5); rhythm by ear.
+      - chime_seq:
+          name: Oscar Mayer
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 80
+          pattern: "G |C   C D   C E   E C   C D     G               G |C   C D   C E   E C   C D     G"
+
       # Simple two-tone doorbell
       - chime_seq:
           name: Ding Dong
@@ -476,6 +487,7 @@ esphome:
             id(doorbell_effects).push_back("Zelda's Lullaby");
             id(doorbell_effects).push_back("Under the Sea");
             id(doorbell_effects).push_back("By the Sea");
+            id(doorbell_effects).push_back("Oscar Mayer");
             id(doorbell_effects).push_back("Prelude of Light");
             // id(doorbell_effects).push_back("Westminster 16 Note 12");  // too long for testing
             id(doorbell_effects).push_back("Turkey");
