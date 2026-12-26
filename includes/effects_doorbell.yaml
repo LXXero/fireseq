@@ -470,6 +470,28 @@ light:
           step_ms: 110
           pattern: "C           D   |E       E   E   |D E D   E       |C           D   |E   E   E   E   |D E D   E       |D C D   C"
 
+      # Wagner "Bridal Chorus": first two phrases, then the closing one. Low G stands in
+      # for the high G and for the B and A below C.
+      - chime_seq:
+          name: Here Comes the Bride
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 80
+          pattern: "G       |C     C C               G       |D     G C               G       |C     E G       E     C G       |D     E C"
+
+      # "Auld Lang Syne" verse. Low G stands in for the high G and the low A, and E for
+      # the high A.
+      - chime_seq:
+          name: Auld Lang Syne
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 110
+          pattern: "G   |C     C C   E   |D     C D   E   |C     C E   G   |E           E   |G     E E   C   |D     C D   E   |C     G G   G   |C"
+
       # Simple two-tone doorbell
       - chime_seq:
           name: Ding Dong
@@ -535,6 +557,7 @@ esphome:
             id(doorbell_effects).push_back("Jingle Bells");
             id(doorbell_effects).push_back("Jingle Bell Rock");
             id(doorbell_effects).push_back("Little Drummer Boy");
+            id(doorbell_effects).push_back("Auld Lang Syne");
             id(doorbell_effects).push_back("Beethoven 5th");
             id(doorbell_effects).push_back("NBC");
             id(doorbell_effects).push_back("Close Encounters");
@@ -559,6 +582,7 @@ esphome:
             id(doorbell_effects).push_back("Call to the Post");
             id(doorbell_effects).push_back("William Tell");
             id(doorbell_effects).push_back("Yankee Doodle");
+            id(doorbell_effects).push_back("Here Comes the Bride");
             id(doorbell_effects).push_back("Prelude of Light");
             // id(doorbell_effects).push_back("Westminster 16 Note 12");  // too long for testing
             id(doorbell_effects).push_back("Turkey");
