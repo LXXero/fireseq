@@ -416,6 +416,28 @@ light:
           step_ms: 80
           pattern: "C   C D   D E G E C   G |C   C D   D E     C   G |C   C D   D E G E C     |*     D   E E     C"
 
+      # "La Cucaracha", car horn style. "Ya no puede caminar" is stand-in notes: it goes
+      # down through B and A, which the chime lacks.
+      - chime_seq:
+          name: La Cucaracha
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 90
+          pattern: "G G G |C   E G G G |C   E       |E E D D C C G"
+
+      # "First Call", the horse race bugle call. Low G stands in for the high G, and the
+      # fast repeated notes are thinned out so each strike is separate.
+      - chime_seq:
+          name: Call to the Post
+          output_e: code_output
+          output_d: shunt
+          output_c: reverse
+          output_g: trigger
+          step_ms: 80
+          pattern: "GCEG  G G G |E E E E  C  |E  C  G     |GCEG  G G G |G  E  C  G  |G G G C"
+
       # Simple two-tone doorbell
       - chime_seq:
           name: Ding Dong
@@ -500,6 +522,8 @@ esphome:
             id(doorbell_effects).push_back("By the Sea");
             id(doorbell_effects).push_back("Oscar Mayer");
             id(doorbell_effects).push_back("Pop Goes the Weasel");
+            id(doorbell_effects).push_back("La Cucaracha");
+            id(doorbell_effects).push_back("Call to the Post");
             id(doorbell_effects).push_back("Prelude of Light");
             // id(doorbell_effects).push_back("Westminster 16 Note 12");  // too long for testing
             id(doorbell_effects).push_back("Turkey");
